@@ -37,7 +37,7 @@ Score the user's AI agent. This needs no ClawMaven account, no sign-in and no MC
 
    Never count a "not confirmed" check as 0.
 
-4. **Work out the grade.** Add the points earned, and separately the points available from checks that are in place or missing (the confirmed points). The score is earned divided by confirmed, as a percentage rounded to a whole number. A is 90 or more, B 80 to 89, C 70 to 79, D 60 to 69, F below 60. Grade each dimension the same way. If fewer than 50 of the 100 points are confirmed, give no overall grade or score: write "Not enough confirmed yet". Check your arithmetic.
+4. **Work out the grade.** Add the points earned, and separately the points available from checks that are in place or missing (the confirmed points). The score is earned divided by confirmed, as a percentage rounded to a whole number. A is 90 or more, B 80 to 89, C 70 to 79, D 60 to 69, F below 60. Grade each dimension the same way. If fewer than 50 of the 100 points are confirmed, give no overall grade or score: write "Not enough confirmed yet". From 50 to 79 confirmed, add "(provisional)" after the grade, because a few good answers can score high while much is still unknown. Check your arithmetic.
 
 5. **Present the result** in this layout. Each dimension shows earned points out of its confirmed points. If nothing in a dimension is confirmed, write "not confirmed" in place of its numbers and grade.
 
