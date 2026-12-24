@@ -10,7 +10,7 @@ A Claude Code plugin that surfaces ClawMaven's pre-deployment AI agent governanc
 
 ```
 .claude-plugin/plugin.json   — Claude Code plugin manifest (name, version, author, homepage)
-.mcp.json                    — MCP server definition for Claude Code (clawmaven server, 4 tools)
+.mcp.json                    — MCP server definition for Claude Code (clawmaven server)
 .cursor-plugin/plugin.json   — Cursor marketplace manifest
 mcp.json                     — MCP server definition for Cursor (same content as .mcp.json)
 skills/
@@ -40,17 +40,21 @@ Skills are markdown files that Claude Code executes as instructions. Each `SKILL
 
 ## MCP server
 
-The plugin connects to `https://clawmaven.com/mcp` via HTTP/SSE with OAuth: the client prompts the user to connect their ClawMaven account. There is no token environment variable and `.mcp.json` / `mcp.json` must not set an `Authorization` header (a configured header stops Claude Code from using OAuth). Four tools are exposed:
+The plugin connects to `https://clawmaven.com/mcp` via HTTP/SSE with OAuth: the client prompts the user to connect their ClawMaven account. There is no token environment variable and `.mcp.json` / `mcp.json` must not set an `Authorization` header (a configured header stops Claude Code from using OAuth). The skills use these tools:
 
-- `get_posture_score`
-- `apply_agent_governance`
-- `enforce_budget_cap`
-- `generate_trust_manifest`
+- `list_governance_profiles` (no arguments)
+- `get_posture_score` (`profileId`)
+- `get_effective_policy` (`profileId`, `agentId`)
+- `generate_trust_manifest` (`profileId`, `agentId`, optional `ttlSeconds`)
 
-Plugin-provided MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`, so skill instructions call them as `mcp__plugin_clawmaven_clawmaven__*` (plugin `clawmaven`, server `clawmaven`). They are not listed in `allowed-tools`: the Claude plugin directory accepts only `Read`, `Grep`, `Glob` and `LS` there from unverified organizations, so MCP calls go through the normal user permission prompt.
+They work on profiles saved in ClawMaven and reject any other arguments, so never send them a project's config.
+
+Plugin-provided MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`, so in Claude Code they start with `mcp__plugin_clawmaven_clawmaven__` (plugin `clawmaven`, server `clawmaven`). Skills use the short tool names and mention that prefix, because names differ in Claude chat. They are not listed in `allowed-tools`: the Claude plugin directory accepts only `Read`, `Grep`, `Glob` and `LS` there from unverified organizations, so MCP calls go through the normal user permission prompt.
 
 ## Key constraints
 
+- Skills also run in Claude chat, where there are no project files. `governance-audit` and `posture-score` must accept pasted config or a description.
+- `governance-audit` and `posture-score` must work with no ClawMaven account and no MCP call. The MCP server is only for saved profiles and signed manifests, which need a paid plan.
 - All audit skills are **read-only** — they never modify project files.
 - The `config` skill must not call MCP tools automatically; it surfaces findings inline without blocking the user's primary task.
 - `trust-manifest` writes `trust-manifest.json` but must confirm the save location with the user first.

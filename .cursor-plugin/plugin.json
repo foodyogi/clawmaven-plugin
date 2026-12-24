@@ -1,7 +1,7 @@
 {
   "name": "clawmaven",
-  "version": "1.0.5",
-  "description": "Audit, score, and validate AI agent governance before deployment. Checks for missing approval gates, uncapped budgets, unauthenticated tools, and absent audit logging; generates signed trust manifests.",
+  "version": "1.0.6",
+  "description": "Free AI agent governance checks: audit your agent's config and get an A-F posture score, no account needed. Paid ClawMaven plans add saved profiles, budget cap checks and signed trust manifests.",
   "author": {
     "name": "Master 22 Solutions",
     "email": "paul@foodyogi.org",
