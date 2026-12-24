@@ -8,7 +8,7 @@ allowed-tools: [Read, Glob, Grep]
 Audit the user's AI agent. This needs no ClawMaven account, no sign-in and no MCP call, and it is read-only: do not modify any project files.
 
 1. **Find the agent setup.** Use config or code the user pasted or uploaded. Otherwise, if project files are available, search them, skipping dependency and build folders such as `node_modules`, `vendor`, `dist` and `.git`, for:
-   - `policy.json`, `agent.json`, `agent-config.*`, `.claude/settings.json`, `.claude/agents/`
+   - `policy.json`, `agent.json`, `agent-config.*`
    - `.mcp.json`, `mcp.json`
    - Tool definitions (`tools.json`, `tools/`, `functions.json`)
    - Agent code or workflow files that set `mcpServers`, `tools`, `permissions`, `budget`, `max_tokens`, `max_turns` or approval settings
@@ -30,7 +30,7 @@ Audit the user's AI agent. This needs no ClawMaven account, no sign-in and no MC
    - LOW: a control exists but is incomplete or undocumented
 
 4. **Present the findings:**
-   - Status: FAIL if any gap is CRITICAL, WARN if there is any other gap, PASS if there are none
+   - Status: FAIL if any gap is CRITICAL, WARN if there is any other gap, INCOMPLETE if there are no known gaps but any dimension could not be determined, and PASS only if all six dimensions are confirmed with no gaps
    - A numbered list of gaps, each with severity, evidence (or "not found in what you shared") and a specific fix
    - What you could not determine. When working from a description, list controls the user didn't mention here as questions, not as gaps
    - Next step: offer a free A-F grade with the posture-score skill (`/clawmaven:posture-score` in Claude Code).
