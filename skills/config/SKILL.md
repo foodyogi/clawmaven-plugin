@@ -1,5 +1,5 @@
 ---
-description: Automatically detect governance gaps when working on AI agent code
+description: Point out governance gaps while the user edits AI agent code, agent config, tool definitions or MCP server settings, such as a missing budget cap, approval step or authentication. Free, no account needed.
 allowed-tools: [Read, Glob, Grep]
 ---
 

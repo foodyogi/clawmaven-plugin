@@ -1,7 +1,7 @@
 {
   "name": "clawmaven",
-  "description": "Pre-deployment AI agent governance: audit configs, score posture, generate trust manifests, and check budget caps. Connects to the ClawMaven MCP server.",
-  "version": "1.0.5",
+  "description": "Free AI agent governance checks: audit your agent's config and get an A-F posture score, no account needed. Paid ClawMaven plans add saved profiles, budget cap checks and signed trust manifests.",
+  "version": "1.0.6",
   "author": {
     "name": "Master 22 Solutions",
     "url": "https://clawmaven.com"

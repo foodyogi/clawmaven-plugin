@@ -1,46 +1,20 @@
 ---
-description: Generate a signed trust manifest for an AI agent deployment
+description: Generate a signed trust manifest for an AI agent from a saved ClawMaven governance profile. Needs a paid ClawMaven plan. Use when the user asks for a trust manifest or signed proof of an agent's governance settings.
 allowed-tools: [Read, Glob, Grep]
 ---
 
 ## Instructions
 
-When this skill is invoked, generate a ClawMaven trust manifest for the current project:
+A signed manifest is made by the ClawMaven server from a governance profile saved in the user's ClawMaven account. It is not built from this project's files, so do not present it as a scan of them.
 
-1. **Gather agent identity and profile** from the project:
-   - **Identity**: agent name, version, project path, inferred deployment environment
-   - **Tool access**: all MCP servers and tools declared in `.mcp.json` or equivalent config, including transport type and authentication method
-   - **Data access**: files, APIs, databases, or external services the agent can reach based on tool definitions and permissions
-   - **Risk profile**: tool count, presence of destructive actions (write, delete, execute, deploy), external network access, authentication gaps
-   - **Governance controls**: budget caps, approval gates, memory policy, audit logging — present or absent
+1. **Check the connection.** If the ClawMaven MCP server is not connected, say: "Signed manifests need a paid ClawMaven plan. Connect clawmaven from the plugin's Connectors tab, or in Claude Code run /mcp and sign in: https://clawmaven.com/pricing". Mention that `/clawmaven:governance-audit` and `/clawmaven:posture-score` are free and need no account, then stop. Never write an unsigned or made-up manifest in its place.
 
-2. **Call the ClawMaven MCP tool** `mcp__plugin_clawmaven_clawmaven__generate_trust_manifest` with the assembled profile:
-   ```json
-   {
-     "agent": {
-       "name": "<name>",
-       "version": "<version>",
-       "environment": "<dev|staging|prod>"
-     },
-     "toolAccess": [...],
-     "dataAccess": [...],
-     "riskProfile": {...},
-     "governanceControls": {...}
-   }
-   ```
+2. **Choose the profile.** Call the ClawMaven MCP server's `list_governance_profiles` tool (in Claude Code its tools start with `mcp__plugin_clawmaven_clawmaven__`). If there is more than one, ask the user which to use. If there are none, or the chosen one has `configured: false`, tell the user to set it up at https://clawmaven.com first, then stop.
 
-3. **Save the returned manifest** to the project as `trust-manifest.json` in the project root (or a `governance/` subdirectory if one exists). Ask the user to confirm the save location before writing.
+3. **Get the agent ID.** Use the one the user gave, or suggest the agent's name from the project config and ask them to confirm it.
 
-4. **Present a summary** of the manifest contents:
-   - Manifest ID and timestamp
-   - Signing status (signed / unsigned — depends on the connected ClawMaven plan)
-   - Risk tier (LOW / MEDIUM / HIGH / CRITICAL)
-   - List of declared tool and data access scopes
-   - Governance controls attested
+4. **Generate it.** Call `generate_trust_manifest` with `profileId` and `agentId`. Add `ttlSeconds` (1 to 86400) only if the user wants a different validity. The default is 3600 seconds, and the longest is 24 hours.
 
-5. **Advise on next steps**:
-   - Commit `trust-manifest.json` to version control so it travels with the deployment artifact
-   - Re-generate after any change to tool definitions, permissions, or governance config
-   - Link to clawmaven.com for manifest verification and registry lookup
+5. **Offer to save it** as `trust-manifest.json` in the project root, or in `governance/` if that folder exists. Ask the user to confirm the location before writing. Save the response exactly as returned, because any change breaks the signature.
 
-If the ClawMaven MCP server is not connected, surface a clear error: "Connect your ClawMaven account when prompted (in Claude Code, run /mcp and sign in to clawmaven). Connecting needs a paid plan: https://clawmaven.com/pricing"
+6. **Summarize** only what the response contains, such as the manifest ID, expiry, posture grade, allowed tools and budget cap. Point out when it expires, and that a new one is needed after that or after the profile changes.
